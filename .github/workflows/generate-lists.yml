@@ -3,12 +3,12 @@
 name: generate lists
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   build:
     name: Build list
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     container:
       image: "ghcr.io/${{ github.repository }}:latest"
       credentials:
@@ -24,4 +24,5 @@ jobs:
       - name: Add missing dependencies
         run: "poetry install"
       - name: Run script
-        run: "poetry run ./disposable.py --ns 127.0.0.1 --dnsport 5335 --source-map --skip-scrape --skip-src 'Tempmailo'"
+        run: "poetry run ./disposable.py --ns 127.0.0.1 --dnsport 5335 --source-map
+          --skip-scrape --skip-src 'Tempmailo'"

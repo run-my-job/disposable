@@ -1,16 +1,13 @@
 name: validate commit
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: push
 
 env:
   REGISTRY: ghcr.io
 
 jobs:
   run-syntax-check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
